@@ -1,0 +1,10 @@
+com\example\saml\controller\AdminController.class
+com\example\saml\SamlApplication.class
+com\example\saml\handler\SamlAuthSuccessHandler.class
+com\example\saml\config\SecurityConfig.class
+com\example\saml\service\SamlUserService.class
+com\example\saml\handler\SamlExceptionHandler.class
+com\example\saml\controller\HomeController.class
+com\example\saml\config\SamlConfig.class
+com\example\saml\model\AppUser.class
+com\example\saml\repository\UserRepository.class

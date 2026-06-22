@@ -1,0 +1,45 @@
+server:
+  port: 8443
+  ssl:
+    enabled: true
+    key-store: classpath:saml-keystore.p12
+    key-store-password: changeit
+    key-store-type: PKCS12
+    key-alias: saml-sp
+
+spring:
+  application:
+    name: saml-okta-demo
+
+  datasource:
+    url: jdbc:h2:mem:samldb;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  thymeleaf:
+    cache: false
+
+  security:
+    saml2:
+      relyingparty:
+        registration:
+          okta:
+            entity-id: "https://localhost:8443/saml2/service-provider-metadata/okta"
+            assertingparty:
+              metadata-uri: classpath:okta-metadata.xml
+
+logging:
+  level:
+    org.springframework.security: DEBUG
+    org.opensaml: DEBUG

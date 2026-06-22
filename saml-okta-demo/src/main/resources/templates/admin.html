@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"><title>Admin</title>
+  <style>
+    body { font-family: -apple-system, sans-serif; background: #f0f2f5; padding: 32px; }
+    .card { background: white; border-radius: 8px; padding: 32px;
+            max-width: 600px; margin: 0 auto;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+    .badge { background: #fce4ec; color: #b71c1c; padding: 3px 10px;
+             border-radius: 12px; font-size: 12px; font-weight: 600; }
+    p { color: #666; font-size: 14px; margin: 16px 0; }
+    a { color: #007dc1; text-decoration: none; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge">ADMIN</span>
+    <h2 style="margin:16px 0 8px;" th:text="${message}"></h2>
+    <p>This page is protected by @PreAuthorize("hasRole('ADMIN')").</p>
+    <a href="/dashboard">← Back to Dashboard</a>
+  </div>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?><md:EntityDescriptor entityID="http://www.okta.com/exk14e2910lseEhiF698" xmlns:md="urn:oasis:names:tc:SAML:2.0:metadata"><md:IDPSSODescriptor WantAuthnRequestsSigned="false" protocolSupportEnumeration="urn:oasis:names:tc:SAML:2.0:protocol"><md:KeyDescriptor use="signing"><ds:KeyInfo xmlns:ds="http://www.w3.org/2000/09/xmldsig#"><ds:X509Data><ds:X509Certificate>MIIDtDCCApygAwIBAgIGAZ7tJC+7MA0GCSqGSIb3DQEBCwUAMIGaMQswCQYDVQQGEwJVUzETMBEG
+A1UECAwKQ2FsaWZvcm5pYTEWMBQGA1UEBwwNU2FuIEZyYW5jaXNjbzENMAsGA1UECgwET2t0YTEU
+MBIGA1UECwwLU1NPUHJvdmlkZXIxGzAZBgNVBAMMEmludGVncmF0b3ItMTQ3NzU1MDEcMBoGCSqG
+SIb3DQEJARYNaW5mb0Bva3RhLmNvbTAeFw0yNjA2MjIwMjIyNTJaFw0zNjA2MjIwMjIzNTJaMIGa
+MQswCQYDVQQGEwJVUzETMBEGA1UECAwKQ2FsaWZvcm5pYTEWMBQGA1UEBwwNU2FuIEZyYW5jaXNj
+bzENMAsGA1UECgwET2t0YTEUMBIGA1UECwwLU1NPUHJvdmlkZXIxGzAZBgNVBAMMEmludGVncmF0
+b3ItMTQ3NzU1MDEcMBoGCSqGSIb3DQEJARYNaW5mb0Bva3RhLmNvbTCCASIwDQYJKoZIhvcNAQEB
+BQADggEPADCCAQoCggEBANcywqzd2UCGOnRyE70UssWUrC3HFh/Y7Fi7x/UKzRJP241cv18LsWqz
+zbiawAUNl1qpPyin8xWOoeo76Nx67DuSosWmfqBAuvjKiZ2I0lscVvnJW2qcm39qF21zsZNAnCL5
+e2wOJO09S2P6PLiAsJYhrH9JCNPIH/xZRQvvJvgrc+IhpSH2wrd6rMNWbUsqUmi1LEk2YgbSAde3
+ZlusEcU5N9uNjfdBOWRExHZOXcfpDVu5kSUx7/eap3096BpgZCEOni/dy5/6+SB1AS+5C85139Gf
+33q/wNjoScg9rGB/Bjgey1VxB9YRRKOgoWtSOIo2V9C1eSGKpddQZPxW4kECAwEAATANBgkqhkiG
+9w0BAQsFAAOCAQEAqFyp4znlEmg72wNsHSkLljEhpgniv32ug7BdpFUr6lnyz8ve0DMu4YvY8jJ6
+YVEq/AW66Ggc24DZQ37JNx/i89PoAmrWFnGnL453gQllO99iH7O6LVnkFFhjNcTXh2VuxNQMyB8l
+p9UKDN5otKi8zoHv1E+djEk/IjqR5kCpLb7tgxbEGARePfOTooTcr2n+NLW9qZyOC+wAOeA53IOP
+sviqRBN8scj4DGGvz6Lyo2upziG9WGo2q2qf+tBGwBMCLVjt5suWL0fPCDy3uc10fRrH01vOvl/H
+b6flVVAwWBxAXqbjq5QLmsk3UiR4gJD4dC9gyb8EerpkSuhlruQsPQ==</ds:X509Certificate></ds:X509Data></ds:KeyInfo></md:KeyDescriptor><md:SingleLogoutService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST" Location="https://integrator-1477550.okta.com/app/integrator-1477550_springbootsamldemo_1/exk14e2910lseEhiF698/slo/saml"/><md:SingleLogoutService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect" Location="https://integrator-1477550.okta.com/app/integrator-1477550_springbootsamldemo_1/exk14e2910lseEhiF698/slo/saml"/><md:NameIDFormat>urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress</md:NameIDFormat><md:SingleSignOnService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST" Location="https://integrator-1477550.okta.com/app/integrator-1477550_springbootsamldemo_1/exk14e2910lseEhiF698/sso/saml"/><md:SingleSignOnService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect" Location="https://integrator-1477550.okta.com/app/integrator-1477550_springbootsamldemo_1/exk14e2910lseEhiF698/sso/saml"/></md:IDPSSODescriptor></md:EntityDescriptor>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="UTF-8"><title>Dashboard</title>
+  <style>
+    body { font-family: -apple-system, sans-serif; background: #f0f2f5; padding: 32px; }
+    .container { max-width: 760px; margin: 0 auto; }
+    h1  { font-size: 28px; margin-bottom: 24px; color: #1a1a1a; }
+    .card { background: white; border-radius: 8px; padding: 24px;
+            margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+    .card h3 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px;
+               color: #888; margin-bottom: 12px; }
+    .field { display: flex; padding: 8px 0;
+             border-bottom: 1px solid #f0f0f0; font-size: 14px; }
+    .field:last-child { border-bottom: none; }
+    .label { color: #666; width: 120px; flex-shrink: 0; }
+    .value { color: #1a1a1a; font-weight: 500; }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 12px;
+             font-size: 12px; font-weight: 600; margin: 2px;
+             background: #e3f2fd; color: #1565c0; }
+    .badge.admin { background: #fce4ec; color: #b71c1c; }
+    .logout-btn { background: #dc3545; color: white; border: none;
+                  padding: 10px 20px; border-radius: 6px;
+                  cursor: pointer; font-size: 14px; font-weight: 600; }
+    a { color: #007dc1; text-decoration: none; font-size: 14px; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>Dashboard</h1>
+
+  <div class="card">
+    <h3>SAML Identity</h3>
+    <div class="field">
+      <span class="label">NameID</span>
+      <span class="value" th:text="${nameId}"></span>
+    </div>
+    <div class="field">
+      <span class="label">Email</span>
+      <span class="value" th:text="${email}"></span>
+    </div>
+    <div class="field">
+      <span class="label">First name</span>
+      <span class="value" th:text="${firstName}"></span>
+    </div>
+    <div class="field">
+      <span class="label">Last name</span>
+      <span class="value" th:text="${lastName}"></span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Granted Roles</h3>
+    <!--
+      sec:authentication="authorities" reads the GrantedAuthority list
+      from the current Authentication in the SecurityContext.
+      These are the ROLE_* values our authoritiesMapper produced from
+      Okta group names.
+    -->
+    <span th:each="auth : ${#authentication.authorities}"
+          th:text="${auth.authority}"
+          th:classappend="${auth.authority == 'ROLE_ADMIN'} ? 'admin' : ''"
+          class="badge"></span>
+  </div>
+
+  <!--
+    sec:authorize only renders this block if the SpEL expression is true
+    for the current user. No ROLE_ADMIN → block is absent from HTML entirely.
+  -->
+  <div class="card" sec:authorize="hasRole('ADMIN')">
+    <h3>Admin Access</h3>
+    <p style="font-size:14px;color:#444;margin-bottom:10px;">
+      You have administrative privileges.
+    </p>
+    <a href="/admin/dashboard">Open Admin Dashboard →</a>
+  </div>
+
+  <div class="card">
+    <h3>Session</h3>
+    <!--
+      SAML logout must be a POST with a CSRF token.
+      Spring Security validates the token before building the LogoutRequest.
+      th:name and th:value inject it from Thymeleaf's security dialect.
+    -->
+    <form th:action="@{/logout}" method="post">
+      <input type="hidden"
+             th:name="${_csrf.parameterName}"
+             th:value="${_csrf.token}"/>
+      <button type="submit" class="logout-btn">Sign Out</button>
+    </form>
+  </div>
+</div>
+</body>
+</html>
